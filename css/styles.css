@@ -1,0 +1,91 @@
+/* Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles */
+:root {
+  --bg-dark: #0a0a0a;
+  --glow-orange: rgba(251, 146, 60, 0.15);
+  --glow-intense: rgba(251, 146, 60, 0.3);
+}
+
+/* Animated Background */
+.particle-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: 
+    linear-gradient(to right, var(--glow-orange) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--glow-orange) 1px, transparent 1px);
+  background-size: 8px 8px;
+  animation: gridPulse 8s infinite alternate;
+}
+
+/* Particles Animation */
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+/* Glassmorphism Cards */
+.card {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 0 20px var(--glow-orange);
+}
+
+/* Profile Image Glow */
+.profile-img {
+  border: 2px solid transparent;
+  transition: all 0.5s ease;
+}
+
+.profile-img:hover {
+  box-shadow: 0 0 50px var(--glow-intense);
+}
+
+.card {
+  @apply bg-primary-light/60 border border-accent-orange/10;
+  transition: all 0.3s ease;
+}
+.card:hover {
+  @apply border-accent-orange shadow-[0_0_20px_rgba(251,146,60,0.1)];
+}
+ /* Animation keyframes */
+            @keyframes float {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                }
+                100% {
+                    transform: translateY(-100vh) rotate(360deg);
+                }
+            }
+            @keyframes pulse {
+                0%,
+                100% {
+                    opacity: 0.4;
+                }
+                50% {
+                    opacity: 0.8;
+                }
+            }
+
+            /* Particle elements */
+            .particle {
+                position: fixed;
+                width: 2px;
+                height: 2px;
+                background: rgba(251, 146, 60, 0.3);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: -1;
+                animation: float linear infinite;
+            }
